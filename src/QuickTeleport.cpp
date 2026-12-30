@@ -6,6 +6,7 @@
 #include "Define.h"
 #include "GossipDef.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptMgr.h"
 
 using namespace Acore::ChatCommands;
@@ -60,7 +61,7 @@ public:
             float position_z = fields[3].Get<float>();
             float orientation = fields[4].Get<float>();
 
-            me->TeleportTo(map, position_x, position_y, position_z, orientation);
+            me->GetMovementMgr().TeleportTo(map, position_x, position_y, position_z, orientation);
         } while (result->NextRow());
         return true;
     }
@@ -94,7 +95,7 @@ public:
             float position_z = fields[3].Get<float>();
             float orientation = fields[4].Get<float>();
 
-            p->TeleportTo(map, position_x, position_y, position_z, orientation);
+            p->GetMovementMgr().TeleportTo(map, position_x, position_y, position_z, orientation);
         } while (result->NextRow());
         return true;
     }
